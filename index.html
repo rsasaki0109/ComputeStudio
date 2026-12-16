@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ComputeStudio — あらゆる計算アーキテクチャをブラウザで</title>
+  <meta name="description" content="チューリングマシン、CPU、論理回路、セルオートマトン、量子回路、ラムダ計算… さまざまな計算モデルをブラウザ上で組み立てて実行できるプレイグラウンド。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23121a2f'/><path d='M8 10h16M8 16h10M8 22h16' stroke='%237ee787' stroke-width='3' stroke-linecap='round'/></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#/"><span class="logo-mark">⌁</span> ComputeStudio</a>
+    <span class="tagline">あらゆる計算アーキテクチャを、ソフトウェアで組み立てて動かす</span>
+    <button id="menu-btn" class="ghost only-mobile" aria-label="メニュー">☰</button>
+  </header>
+
+  <div class="layout">
+    <nav id="sidebar" aria-label="アーキテクチャ一覧"></nav>
+
+    <main id="home" hidden>
+      <section class="hero">
+        <h1>計算機を、つくって、動かす。</h1>
+        <p>理論モデルからプロセッサ、論理回路、セルオートマトン、量子コンピュータまで。
+          同じ操作 (組み立て → ステップ実行 → 連続実行) で、まったく異なる計算アーキテクチャを試せます。
+          自作のアーキテクチャも JavaScript で定義できます。</p>
+      </section>
+      <section id="cards" class="cards"></section>
+    </main>
+
+    <main id="bench" hidden>
+      <section class="workbench">
+        <div class="mhead">
+          <div>
+            <div class="crumb" id="m-cat"></div>
+            <h2 id="m-name"></h2>
+            <p id="m-summary"></p>
+          </div>
+          <label class="examples">サンプル
+            <select id="example-select"></select>
+          </label>
+        </div>
+        <div id="editor"></div>
+        <div class="input-row" id="input-row">
+          <label for="input-field" id="input-label">入力</label>
+          <input id="input-field" type="text" spellcheck="false" autocomplete="off" />
+        </div>
+        <div class="controls">
+          <button id="btn-build" title="コードを組み立て直して初期状態にする">⟲ リセット</button>
+          <button id="btn-step" title="1ステップ実行 (Ctrl+.)">⏭ ステップ</button>
+          <button id="btn-run" class="primary" title="連続実行 / 停止 (Ctrl+Enter)">▶ 実行</button>
+          <label class="speed">速度
+            <input id="speed" type="range" min="0" max="10" value="4" />
+            <span id="speed-label"></span>
+          </label>
+          <button id="btn-share" class="ghost" title="プログラムを含むリンクをコピー">🔗 共有</button>
+        </div>
+        <details class="help">
+          <summary>文法リファレンス</summary>
+          <pre id="syntax"></pre>
+        </details>
+      </section>
+
+      <section class="viewer">
+        <div class="statusbar">
+          <span id="st-status" class="status"></span>
+          <span class="steps">ステップ <b id="st-steps">0</b></span>
+        </div>
+        <div id="view"></div>
+        <div class="console-head">出力 <button id="btn-clear" class="ghost small">クリア</button></div>
+        <pre id="console" aria-live="polite"></pre>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" role="status"></div>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
