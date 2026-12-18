@@ -215,10 +215,10 @@ mark { background: var(--mark); color: var(--warn); border-radius: 3px; padding:
 .led b { font-weight: 500; color: var(--muted); }
 .led.on i { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
 .led.on b { color: var(--accent); }
-.led.out.on i { background: var(--warn); box-shadow: 0 0 10px var(--warn); }
-.led.reg.on i { background: var(--accent2); box-shadow: 0 0 8px var(--accent2); }
+.led.k-out.on i { background: var(--warn); box-shadow: 0 0 10px var(--warn); }
+.led.k-reg.on i { background: var(--accent2); box-shadow: 0 0 8px var(--accent2); }
 .led:disabled { cursor: default; opacity: 1; }
-.led.in { border-color: #3a4f80; }
+.led.k-in { border-color: #3a4f80; }
 .show { display: inline-flex; align-items: baseline; gap: 8px; padding: 6px 12px; background: var(--bg2); border: 1px solid var(--line); border-radius: 6px; font-family: var(--mono); }
 .show span { color: var(--muted); font-size: 12px; }
 .show b { font-size: 20px; color: var(--warn); }
@@ -227,6 +227,27 @@ mark { background: var(--mark); color: var(--warn); border-radius: 3px; padding:
 .wave { width: 100%; min-width: 500px; }
 .wv-label { fill: var(--muted); font: 11px var(--mono); }
 .wv-line { fill: none; stroke: var(--accent); stroke-width: 1.6; }
+
+.bus { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel2); font-family: var(--mono); font-size: 13px; }
+.bus small { color: #6f7fa6; font-size: 11px; }
+.bus b { color: var(--warn); font-weight: 600; }
+.bus.k-reg b { color: var(--accent2); }
+.bus.k-in { border-color: #3a4f80; }
+.bus input { width: 70px; background: var(--bg2); border: 1px solid var(--line); border-radius: 4px; padding: 2px 4px; font-family: var(--mono); color: var(--text); }
+.wv-bus { fill: #79c0ff14; stroke: var(--accent2); stroke-width: 1.2; }
+.wv-val { fill: var(--text); font: 10px var(--mono); text-anchor: middle; }
+.hdl-mem { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 2px; font: 11px var(--mono); }
+.hdl-mem span { text-align: center; padding: 1px 0; background: var(--bg2); border-radius: 3px; }
+.hdl-mem .zero { color: #313d5c; }
+.hdl-mem .w { background: var(--warn); color: #0b1020; }
+.internals summary { cursor: pointer; color: var(--accent2); font-size: 13px; }
+.igroup { margin-top: 8px; font-size: 12px; }
+.igroup code { color: var(--accent2); }
+.igroup small { color: var(--muted); }
+.igroup > div { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 3px 0 0 12px; font-family: var(--mono); }
+.isig { color: var(--muted); }
+.isig b { color: var(--text); font-weight: 500; }
+.isig.on b { color: var(--accent); }
 
 /* セルオートマトン */
 canvas.ca { width: 100%; image-rendering: pixelated; border-radius: 6px; cursor: crosshair; display: block; }

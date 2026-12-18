@@ -1,0 +1,22 @@
+/* ペトリネット */
+.pn-wrap { overflow-x: auto; }
+.pn-svg { width: 100%; min-width: 420px; max-height: 460px; display: block; }
+.pn-arc { fill: none; stroke: #5b6a8f; stroke-width: 1.6; }
+.pn-arc.hot { stroke: var(--warn); stroke-width: 2.4; }
+.pn-arc.inhibit { stroke-dasharray: 4 3; }
+.pn-head { fill: #5b6a8f; }
+.pn-inhib-head { fill: var(--bg2); stroke: #8b98b8; stroke-width: 1.5; }
+.pn-w { fill: #b5c2de; font: 11px var(--mono); text-anchor: middle; }
+.pn-place circle:first-child { fill: var(--bg2); stroke: #6f7fa6; stroke-width: 1.8; }
+.pn-tok { fill: var(--text); }
+.pn-num { fill: var(--text); font: 600 14px var(--mono); text-anchor: middle; }
+.pn-cap { fill: var(--muted); font: 10px var(--mono); }
+.pn-name { fill: var(--muted); font: 11px var(--mono); text-anchor: middle; }
+.pn-trans rect { fill: #2a3554; stroke: #5b6a8f; stroke-width: 1.4; }
+.pn-trans.enabled { cursor: pointer; }
+.pn-trans.enabled rect { fill: #7ee78755; stroke: var(--accent); }
+.pn-trans.enabled:hover rect { fill: var(--accent); }
+.pn-trans.last rect { fill: var(--warn); stroke: var(--warn); }
+.pn-trans.enabled .pn-name { fill: var(--accent); }
+.pn-spark { display: block; }
+.pn-spark polyline { fill: none; stroke: var(--accent2); stroke-width: 1.5; }

@@ -104,7 +104,7 @@ test('論理回路: 全加算器とカウンタ', () => {
     fa.settle();
     assert.equal(fa.env.Sum + 2 * fa.env.Cout, a + b + c);
   }
-  const cnt = byId.get('logic').create(ex[1].code);
+  const cnt = byId.get('logic').create(ex.find((e) => e.name.includes('カウンタ')).code);
   for (let i = 0; i < 21; i++) cnt.step();
   assert.equal(cnt.showValue(cnt.p.shows[0]), 21 % 16);
   assert.throws(() => byId.get('logic').create('wire a = b\nwire b = a'), /ループ/);
